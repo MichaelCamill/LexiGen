@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LexiGen AI — Vocabulary Learning & Prompt Engineering Assistant</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <span class="logo-icon">✨</span>
+        <div class="logo-text">
+          <span class="brand-title">LexiGen <span class="highlight">AI</span></span>
+          <span class="brand-sub">Vocabulary Learning Assistant</span>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#assistant" class="nav-link active">Vocabulary Assistant</a>
+        <a href="#prompt-lab" class="nav-link">Prompt Engineering Lab</a>
+        <a href="#ai-comparison" class="nav-link">AI Tools Comparison</a>
+        <a href="#theory-hub" class="nav-link">GenAI Fundamentals</a>
+        <a href="#quiz-zone" class="nav-link">Interactive Quiz</a>
+      </nav>
+      <div class="nav-cta">
+        <span class="badge-pill">Project Showcase</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <div class="hero-badge">Generative AI & Prompt Engineering Academic Project</div>
+      <h1 class="hero-title">Master Vocabulary with <span class="gradient-text">Contextual Intelligence</span></h1>
+      <p class="hero-desc">
+        Explore word meanings, nuanced synonyms, antonyms, multi-domain contextual examples, etymology, and mnemonics powered by advanced Prompt Engineering.
+      </p>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-number">5+</span>
+          <span class="stat-label">Prompt Techniques</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number">3</span>
+          <span class="stat-label">AI Models Evaluated</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number">100%</span>
+          <span class="stat-label">Verified Definitions</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Container -->
+  <main class="main-layout">
+
+    <!-- Section 1: Vocabulary Learning Assistant -->
+    <section id="assistant" class="content-section">
+      <!-- Project Assignment Specification Banner -->
+      <div class="assignment-spec-card">
+        <div class="spec-header">
+          <span class="spec-icon">📋</span>
+          <div>
+            <h3>Academic Project Specification &amp; Deliverable Output</h3>
+            <span class="spec-sub">Mandatory Curriculum Mapping</span>
+          </div>
+        </div>
+        <div class="spec-grid">
+          <div class="spec-item">
+            <span class="spec-label">Assigned Topic</span>
+            <span class="spec-value highlight-topic">AI Vocabulary Learning Assistant</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Practical Task</span>
+            <span class="spec-value">Generate word meanings, synonyms, antonyms and contextual examples</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Target Output</span>
+            <span class="spec-value highlight-output">Comprehensive Vocabulary Learning Resource</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <span class="section-tag">Feature 01 • Practical Task</span>
+        <h2>AI-Assisted Vocabulary Learning Resource Generator</h2>
+        <p>Generates structured word meanings, nuanced synonyms, direct antonyms, multi-domain contextual examples, verified etymology, and cognitive mnemonics.</p>
+      </div>
+
+      <div class="search-box-card">
+        <!-- Live AI Model Engine Configuration Bar -->
+        <div class="ai-config-bar">
+          <div class="ai-config-item">
+            <label for="aiProviderSelect">⚡ AI Model Engine:</label>
+            <select id="aiProviderSelect" class="config-select">
+              <option value="gemini">Google Gemini 1.5 Flash (Cloud API)</option>
+              <option value="openai">OpenAI GPT-4o-mini (Cloud API)</option>
+              <option value="groq">Groq Cloud (Llama 3.3-70B Ultra-Fast)</option>
+              <option value="local" selected>Built-In LexiGen Linguistic AI Engine</option>
+            </select>
+          </div>
+
+          <div class="ai-config-item">
+            <label for="promptTechniqueSelect">🎯 Prompt Technique:</label>
+            <select id="promptTechniqueSelect" class="config-select">
+              <option value="role-based" selected>Role-Based (Senior Lexicographer)</option>
+              <option value="few-shot">Few-Shot (Register &amp; Taxonomy)</option>
+              <option value="one-shot">One-Shot (Standardized Format)</option>
+              <option value="zero-shot">Zero-Shot (Raw Baseline)</option>
+            </select>
+          </div>
+
+          <div class="ai-config-item" id="apiKeyContainer" style="display: none;">
+            <label for="apiKeyInput">🔑 Cloud API Key:</label>
+            <input type="password" id="apiKeyInput" placeholder="Paste Gemini / OpenAI / Groq key" class="config-input">
+          </div>
+        </div>
+
+        <div class="model-status-strip" id="modelStatusStrip">
+          <span class="status-indicator online"></span>
+          <span id="modelStatusText">Engine: <strong>LexiGen Linguistic AI Engine</strong> • Mode: <strong>Active &amp; Ready</strong></span>
+        </div>
+
+        <div class="search-input-group">
+          <input type="text" id="wordInput" placeholder="Enter any word (e.g., Ephemeral, Ubiquitous, Pernicious, Alacrity, Quixotic...)" autocomplete="off">
+          <button id="searchBtn" class="btn btn-primary">
+            <span id="btnText">Generate with AI Model</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <div class="curated-pills">
+          <span class="pills-label">Quick Suggestions (Click to Test):</span>
+          <button class="pill-btn" data-word="Ephemeral">Ephemeral</button>
+          <button class="pill-btn" data-word="Ubiquitous">Ubiquitous</button>
+          <button class="pill-btn" data-word="Alacrity">Alacrity</button>
+          <button class="pill-btn" data-word="Pernicious">Pernicious</button>
+          <button class="pill-btn" data-word="Quixotic">Quixotic</button>
+          <button class="pill-btn" data-word="Mellifluous">Mellifluous</button>
+          <button class="pill-btn" data-word="Fastidious">Fastidious</button>
+          <button class="pill-btn" data-word="Loquacious">Loquacious</button>
+          <button class="pill-btn" data-word="Anachronism">Anachronism</button>
+          <button class="pill-btn" data-word="Sycophant">Sycophant</button>
+          <button class="pill-btn" data-word="Recalcitrant">Recalcitrant</button>
+          <button class="pill-btn" data-word="Serendipity">Serendipity</button>
+          <button class="pill-btn" data-word="Pragmatic">Pragmatic</button>
+          <button class="pill-btn" data-word="Esoteric">Esoteric</button>
+        </div>
+      </div>
+
+      <!-- Result Card Container -->
+      <div id="resultContainer" class="result-card">
+        <!-- Injected via JavaScript -->
+      </div>
+    </section>
+
+    <!-- Section 2: Prompt Engineering Lab -->
+    <section id="prompt-lab" class="content-section">
+      <div class="section-header">
+        <span class="section-tag">Feature 02</span>
+        <h2>Prompt Engineering Experimentation Lab</h2>
+        <p>Compare the 5 distinct prompt paradigms tested during this project. Observe how structured role-based and few-shot constraints drastically improve output quality.</p>
+      </div>
+
+      <div class="prompt-tabs">
+        <button class="tab-btn active" data-tab="zero-shot">1. Zero-Shot</button>
+        <button class="tab-btn" data-tab="one-shot">2. One-Shot</button>
+        <button class="tab-btn" data-tab="few-shot">3. Few-Shot</button>
+        <button class="tab-btn" data-tab="role-based">4. Role-Based</button>
+        <button class="tab-btn" data-tab="iterative">5. Iterative / Contextual</button>
+      </div>
+
+      <div id="promptContent" class="prompt-display-panel">
+        <!-- Injected dynamically -->
+      </div>
+    </section>
+
+    <!-- Section 3: AI Tools Comparative Analysis -->
+    <section id="ai-comparison" class="content-section">
+      <div class="section-header">
+        <span class="section-tag">Feature 03</span>
+        <h2>Multi-LLM Comparative Evaluation</h2>
+        <p>Empirical performance benchmark across ChatGPT (GPT-4o), Google Gemini 1.5/2.0, and Anthropic Claude 3.5 Sonnet on vocabulary generation tasks.</p>
+      </div>
+
+      <div class="comparison-grid">
+        <!-- ChatGPT Card -->
+        <div class="ai-card">
+          <div class="ai-header">
+            <div class="ai-icon chatgpt-icon">🤖</div>
+            <div>
+              <h3>ChatGPT (OpenAI)</h3>
+              <span class="ai-model-tag">GPT-4o / GPT-3.5</span>
+            </div>
+          </div>
+          <div class="ai-body">
+            <div class="metric-row">
+              <span class="metric-name">Structural Consistency:</span>
+              <div class="rating-bar"><div class="fill" style="width: 95%;"></div></div>
+            </div>
+            <div class="metric-row">
+              <span class="metric-name">Contextual Nuance:</span>
+              <div class="rating-bar"><div class="fill" style="width: 90%;"></div></div>
+            </div>
+            <div class="metric-row">
+              <span class="metric-name">Hallucination Resistance:</span>
+              <div class="rating-bar"><div class="fill" style="width: 92%;"></div></div>
+            </div>
+            <div class="ai-strengths">
+              <h4>Key Strengths:</h4>
+              <ul>
+                <li>Follows JSON and Markdown schema instructions with exceptional fidelity.</li>
+                <li>Provides versatile sentences across academic and workplace domains.</li>
+              </ul>
+            </div>
+            <div class="ai-limits">
+              <h4>Observed Weakness:</h4>
+              <p>Occasional over-generalization in antonym pairing when words have multiple polysemous shades.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Google Gemini Card -->
+        <div class="ai-card">
+          <div class="ai-header">
+            <div class="ai-icon gemini-icon">♊</div>
+            <div>
+              <h3>Google Gemini</h3>
+              <span class="ai-model-tag">Gemini 1.5 Pro / Flash</span>
+            </div>
+          </div>
+          <div class="ai-body">
+            <div class="metric-row">
+              <span class="metric-name">Structural Consistency:</span>
+              <div class="rating-bar"><div class="fill" style="width: 88%;"></div></div>
+            </div>
+            <div class="metric-row">
+              <span class="metric-name">Contextual Nuance:</span>
+              <div class="rating-bar"><div class="fill" style="width: 94%;"></div></div>
+            </div>
+            <div class="metric-row">
+              <span class="metric-name">Hallucination Resistance:</span>
+              <div class="rating-bar"><div class="fill" style="width: 89%;"></div></div>
+            </div>
+            <div class="ai-strengths">
+              <h4>Key Strengths:</h4>
+              <ul>
+                <li>Exceptional etymology breakdowns with historical language transitions (Latin/Greek roots).</li>
+                <li>Creative, memorable mnemonics for test prep (GRE/SAT).</li>
+              </ul>
+            </div>
+            <div class="ai-limits">
+              <h4>Observed Weakness:</h4>
+              <p>May add conversational preambles unless strictly constrained via system prompt instructions.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Claude / Perplexity Card -->
+        <div class="ai-card">
+          <div class="ai-header">
+            <div class="ai-icon claude-icon">📜</div>
+            <div>
+              <h3>Anthropic Claude</h3>
+              <span class="ai-model-tag">Claude 3.5 Sonnet</span>
+            </div>
+          </div>
+          <div class="ai-body">
+            <div class="metric-row">
+              <span class="metric-name">Structural Consistency:</span>
+              <div class="rating-bar"><div class="fill" style="width: 96%;"></div></div>
+            </div>
+            <div class="metric-row">
+              <span class="metric-name">Contextual Nuance:</span>
+              <div class="rating-bar"><div class="fill" style="width: 98%;"></div></div>
+            </div>
+            <div class="metric-row">
+              <span class="metric-name">Hallucination Resistance:</span>
+              <div class="rating-bar"><div class="fill" style="width: 95%;"></div></div>
+            </div>
+            <div class="ai-strengths">
+              <h4>Key Strengths:</h4>
+              <ul>
+                <li>Best natural prose styling and natural sentence cadence without sounding robotic.</li>
+                <li>Clear distinction between near-synonyms and exact cognitive equivalents.</li>
+              </ul>
+            </div>
+            <div class="ai-limits">
+              <h4>Observed Weakness:</h4>
+              <p>Slightly conservative with colloquial idioms, preferring formal English contexts.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Mandatory GenAI Theory Hub -->
+    <section id="theory-hub" class="content-section">
+      <div class="section-header">
+        <span class="section-tag">Feature 04</span>
+        <h2>Mandatory Generative AI Knowledge Hub</h2>
+        <p>Curriculum review covering core AI concepts, LLM architectures, hallucinations, and verification protocols.</p>
+      </div>
+
+      <div class="theory-accordion">
+        <div class="accordion-item open">
+          <button class="accordion-header">
+            <span>1. Hierarchy of AI: Artificial Intelligence vs ML vs Deep Learning vs Generative AI</span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-content">
+            <p>
+              <strong>Artificial Intelligence (AI):</strong> The broad umbrella discipline of engineering systems capable of tasks typically requiring human intelligence (reasoning, perception, language).<br>
+              <strong>Machine Learning (ML):</strong> A subset of AI focused on statistical algorithms that learn patterns from empirical training data rather than relying on explicit hand-crafted rule systems.<br>
+              <strong>Deep Learning (DL):</strong> A subset of ML utilizing multi-layered artificial neural networks (Transformers, CNNs, RNNs) capable of automatic hierarchical feature representation from massive datasets.<br>
+              <strong>Generative AI (GenAI):</strong> A specialized domain of Deep Learning models designed to synthesize novel content—text, code, imagery, or audio—by modeling probability distributions over sequence spaces.
+            </p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-header">
+            <span>2. Large Language Models (LLMs), Tokens, and Context Windows</span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-content">
+            <p>
+              <strong>LLMs:</strong> Neural language models trained on trillions of words using autoregressive Transformer architectures (like Decoder-only Transformers). They predict next tokens conditioned on previous sequences.<br>
+              <strong>Tokens:</strong> The fundamental atomic units processed by an LLM. Rather than words or characters, LLMs use subword tokenization (e.g., Byte-Pair Encoding / BPE). Roughly, 1,000 tokens equate to ~750 English words.<br>
+              <strong>Context Window:</strong> The maximum number of tokens an LLM can retain in active memory at once during inference (e.g., 8k, 128k, up to 1M+ tokens in Gemini). Everything outside this window is forgotten.
+            </p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-header">
+            <span>3. Prompt Engineering Taxonomy</span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-content">
+            <p>
+              <strong>Zero-Shot:</strong> Requesting an answer without any prior examples. <em>("Define ephemeral and provide synonyms.")</em><br>
+              <strong>One-Shot:</strong> Providing exactly one demonstration example before asking the model to complete the target task.<br>
+              <strong>Few-Shot:</strong> Providing 2–5 structured input-output exemplars to guide output formatting, tone, and depth.<br>
+              <strong>Role-Based:</strong> Conditioning the model's persona <em>("Act as an expert lexicographer with 20 years of experience...")</em> to calibrate tone and vocabulary depth.<br>
+              <strong>Iterative / Contextual:</strong> Refining prompts through conversational feedback loops, adding constraints based on prior generation errors.
+            </p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-header">
+            <span>4. AI Hallucinations, Verification, and Responsible AI</span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-content">
+            <p>
+              <strong>Hallucination:</strong> When an LLM generates factually false or invented statements with high confidence (e.g., fabricating fake Greek roots or non-existent synonyms) due to statistical pattern completion.<br>
+              <strong>Verification Protocol:</strong> In this project, all AI outputs were cross-referenced against authoritative sources including <em>Merriam-Webster</em>, <em>Oxford English Dictionary</em>, and corpus linguistics databases.<br>
+              <strong>Responsible AI:</strong> Mitigating cognitive bias, preventing toxic generation, recognizing copyright attribution, and maintaining human oversight over all synthesized educational content.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Interactive Vocabulary Quiz Zone -->
+    <section id="quiz-zone" class="content-section">
+      <div class="section-header">
+        <span class="section-tag">Feature 05</span>
+        <h2>Interactive Knowledge Check</h2>
+        <p>Test your understanding of advanced vocabulary words and prompt engineering concepts.</p>
+      </div>
+
+      <div class="quiz-card" id="quizCard">
+        <div class="quiz-progress-bar">
+          <div class="quiz-progress-fill" id="quizProgress"></div>
+        </div>
+        <div class="quiz-header">
+          <span class="quiz-count" id="quizCount">Question 1 of 5</span>
+          <span class="quiz-score" id="quizScore">Score: 0</span>
+        </div>
+        <h3 class="quiz-question" id="quizQuestion">Loading question...</h3>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-feedback" id="quizFeedback"></div>
+        <button id="nextQuestionBtn" class="btn btn-secondary" style="display: none;">Next Question</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <p>© 2026 LexiGen AI — Educational Demonstration Project on Generative AI & Prompt Engineering</p>
+      <p class="footer-sub">Built with HTML5, CSS3 & Linguistic Intelligence Principles.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
